@@ -1,0 +1,164 @@
+/* ===================================================================
+   Responsive navigation
+   Desktop nav markup/styling is untouched (comes from each page's own
+   style.css, preserving the original coded design 1:1).
+   Below ~1024px we collapse the inline link row into a hamburger +
+   dropdown panel, styled to match the provided Tablet/Mobile reference
+   frames (frame "IPadPro1297" / "Desktop12"):
+     - pill background rgba(249,247,232,.9), border rgba(0,0,0,.1)
+     - dropdown panel: same fill, 40px radius, stacked links, 16px gap
+     - link text: #00373a, Gellix-Medium / 16px
+     - CTA button: green gradient pill, Inter-SemiBold
+   =================================================================== */
+
+.gs-a { display: contents; }
+
+/* Mobile dropdown panel is absolutely positioned and hidden by default at
+   every viewport width, so it never participates in the desktop nav's flex
+   layout (it only becomes a flex column when opened, below 1024px). */
+.gs-nav { position: relative; }
+.gs-mobile-panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+}
+
+.gs-nav-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  position: relative;
+  z-index: 20;
+}
+.gs-nav-toggle span {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: #00373a;
+  border-radius: 2px;
+  transition: transform .2s ease, opacity .2s ease, top .2s ease;
+}
+.gs-nav-toggle span:nth-child(1) { top: 13px; }
+.gs-nav-toggle span:nth-child(2) { top: 19px; }
+.gs-nav-toggle span:nth-child(3) { top: 25px; }
+.gs-nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+.gs-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.gs-nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
+
+@media (max-width: 1024px) {
+  /* Hide the inline desktop link list, show the hamburger */
+  .gs-nav-links-desktop {
+    display: none !important;
+  }
+  .gs-nav-toggle { display: flex; }
+
+  /* Any element carrying the desktop nav's fixed pixel width becomes fluid */
+  .gs-nav,
+  .gs-nav > div,
+  .gs-nav .navigation2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    left: 0 !important;
+    translate: none !important;
+    box-sizing: border-box;
+  }
+  .gs-nav {
+    padding: 12px 16px;
+  }
+
+  .gs-mobile-panel {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    background: rgba(249, 247, 232, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 0 0 rgba(255,255,255,.05), 0 8px 32px 0 rgba(0,0,0,.3);
+    padding: 20px;
+    margin-top: 8px;
+    z-index: 15;
+    width: auto;
+  }
+  .gs-mobile-panel.gs-open { display: flex; }
+  .gs-mobile-panel a.gs-a { display: block; }
+  .gs-mobile-panel .gs-mobile-link {
+    color: #00373a;
+    font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 25.6px;
+    text-align: left;
+    padding: 8px 4px;
+  }
+  .gs-mobile-panel .gs-mobile-cta {
+    margin-top: 8px;
+    background: linear-gradient(137deg, rgba(0,220,70,1) 1.33%, rgba(0,143,46,1) 98.18%);
+    border-radius: 50px;
+    padding: 12px 16px;
+    color: #fff;
+    text-align: center;
+    font-family: "Inter-SemiBold", "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 15px 0 rgba(0,0,0,.15);
+  }
+}
+
+/* Prevent any absolutely-positioned / fixed-width legacy sections from
+   forcing horizontal scroll on small screens */
+@media (max-width: 1024px) {
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, svg { max-width: 100%; height: auto; }
+}
+
+/* Enhanced nav interactions */
+.gs-nav .link3 { position: relative; }
+.gs-nav-links-desktop .link3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 99px;
+  background: #00b63a;
+  transition: right .25s ease;
+}
+.gs-nav-links-desktop a:hover .link3::after,
+.gs-nav-links-desktop a[aria-current="page"] .link3::after { right: 0; }
+.gs-nav-links-desktop a:hover .link3 { transform: translateY(-1px); }
+.gs-nav .button { transition: transform .25s ease, box-shadow .25s ease; }
+.gs-nav .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.gs-nav.gs-scrolled .container7,
+.gs-nav.gs-scrolled .container6 {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 34px rgba(0,0,0,.22);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 1024px) {
+  .gs-mobile-panel {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(.98);
+    transform-origin: top center;
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  }
+  .gs-mobile-panel.gs-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  .gs-mobile-panel a:hover .link3 { transform: translateX(4px); }
+}

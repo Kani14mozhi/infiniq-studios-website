@@ -1,0 +1,48 @@
+/*
+  FONT NOTE
+  ---------
+  The original design specifies "Gellix" (Bold/SemiBold/Medium/Regular).
+  Gellix is a commercial, paid font (Fenotype) — no font files were included
+  in any of the uploaded ZIPs, and it isn't licensed for redistribution here.
+
+  To keep line-wrapping, letter spacing and overall rhythm as close as
+  possible to the original design, "Plus Jakarta Sans" is loaded from
+  Google Fonts as the fallback (it's a free, geometric grotesk with very
+  similar proportions to Gellix), matched weight-for-weight:
+    Gellix-Bold      -> Plus Jakarta Sans 700
+    Gellix-SemiBold  -> Plus Jakarta Sans 600
+    Gellix-Medium    -> Plus Jakarta Sans 500
+    Gellix-Regular   -> Plus Jakarta Sans 400
+
+  If you own a Gellix license, drop the woff2 files into /assets/fonts/
+  and uncomment the @font-face rules below — the CSS already references
+  "Gellix-Bold" etc. first in every font-family stack, so the real font
+  will take over automatically with zero further changes.
+*/
+
+/*
+@font-face {
+  font-family: "Gellix-Regular";
+  src: url("/assets/fonts/Gellix-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gellix-Medium";
+  src: url("/assets/fonts/Gellix-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gellix-SemiBold";
+  src: url("/assets/fonts/Gellix-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gellix-Bold";
+  src: url("/assets/fonts/Gellix-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+*/

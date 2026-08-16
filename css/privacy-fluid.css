@@ -1,0 +1,101 @@
+/* Auto-generated fluid override for small screens.
+   Source: privacy/style.css — caps fixed pixel widths >=300px and
+   forces flex rows to wrap, so the layout reflows instead of overflowing
+   horizontally on tablet/mobile, since no full tablet/mobile page design
+   was supplied beyond the nav. */
+@media (max-width: 1024px) {
+  .privacy-policy {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+  }
+  .attempting-to-probe-scan-or-test-the-vulnerabilit,
+  .container,
+  .container14,
+  .container2,
+  .container20,
+  .container4,
+  .container8,
+  .container9,
+  .footer,
+  .greatify-the-greatify-or-we-or-our-or-us,
+  .greatify-through-our-website-collects-contact-info,
+  .heading-1,
+  .heading-22,
+  .in-order-to-provide-you-with-timely-notice-updat,
+  .list,
+  .navigation,
+  .section,
+  .section-hero,
+  .we-also-collect-usage-information-when-you-use-our,
+  .we-do-not-sell-or-rent-your-personal-data-to-third,
+  .we-will-collect-record-store-handle-and-use-you {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .button,
+  .button2,
+  .container13,
+  .container21,
+  .container5,
+  .container6,
+  .container9 {
+    flex-wrap: wrap !important;
+    flex-shrink: 1 !important;
+    max-width: 100% !important;
+  }
+  .footer,
+  .section,
+  .section-hero {
+    left: 0 !important;
+    right: auto !important;
+  }
+  .button,
+  .button2,
+  .container15,
+  .container20,
+  .container4,
+  .container5,
+  .frame-7,
+  .heading-1,
+  .heading-22,
+  .privacy-policy {
+    height: auto !important;
+  }
+  .footer,
+  .section,
+  .section-hero {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  .container-margin2,
+  .container16,
+  .container17,
+  .container18,
+  .container19 {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin-top: 8px !important;
+  }
+  .privacy-policy2 {
+    font-size: clamp(19px, 4.67vw, 47.779998779296875px) !important;
+  }
+  .infiniq {
+    font-size: clamp(18px, 2.87vw, 29.338726043701172px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html, body { font-size: 15px; }
+}

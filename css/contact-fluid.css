@@ -1,0 +1,134 @@
+/* Auto-generated fluid override for small screens.
+   Source: contacct/style.css — caps fixed pixel widths >=300px and
+   forces flex rows to wrap, so the layout reflows instead of overflowing
+   horizontally on tablet/mobile, since no full tablet/mobile page design
+   was supplied beyond the nav. */
+@media (max-width: 1024px) {
+  .contact {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+  }
+  .button2,
+  .contact-us,
+  .container10,
+  .container11,
+  .container15,
+  .container18,
+  .container2,
+  .container20,
+  .container23,
+  .container24,
+  .container29,
+  .container3,
+  .container35,
+  .container4,
+  .container6,
+  .container9,
+  .email-input,
+  .footer,
+  .frame-1597880590,
+  .from-semester-exams-to-entrance-tests-to-ph-d-evalu,
+  .image,
+  .label,
+  .let-s-connect,
+  .navigation,
+  .phone-input,
+  .section-contact-us-see-ai-driven-assessment-in-action-greatify,
+  .section-hero,
+  .text-area,
+  .text-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .button,
+  .button-country-india-91,
+  .button2,
+  .button3,
+  .container-margin,
+  .container10,
+  .container18,
+  .container24,
+  .container28,
+  .container36,
+  .container5,
+  .container7,
+  .container8,
+  .frame-1597880590,
+  .frame-1597880594 {
+    flex-wrap: wrap !important;
+    flex-shrink: 1 !important;
+    max-width: 100% !important;
+  }
+  .button2,
+  .container10,
+  .container9,
+  .footer,
+  .section-contact-us-see-ai-driven-assessment-in-action-greatify,
+  .section-hero {
+    left: 0 !important;
+    right: auto !important;
+  }
+  .button,
+  .button3,
+  .contact,
+  .container18,
+  .container21,
+  .container3,
+  .container30,
+  .container35,
+  .container6,
+  .container7,
+  .email-input,
+  .frame-1597880592,
+  .frame-7,
+  .image,
+  .label,
+  .phone-input,
+  .text-area,
+  .text-input {
+    height: auto !important;
+  }
+  .container10,
+  .container9,
+  .footer,
+  .section-contact-us-see-ai-driven-assessment-in-action-greatify,
+  .section-hero {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  .container,
+  .container31,
+  .container32,
+  .container33,
+  .container34,
+  .frame-1597880594 {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin-top: 8px !important;
+  }
+  .contact-us {
+    font-size: clamp(19px, 4.67vw, 47.779998779296875px) !important;
+  }
+  .let-s-connect {
+    font-size: clamp(19px, 4.67vw, 47.779998779296875px) !important;
+  }
+  .infiniq {
+    font-size: clamp(18px, 2.87vw, 29.338726043701172px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html, body { font-size: 15px; }
+}
