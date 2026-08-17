@@ -219,3 +219,22 @@
     grid-template-columns: 1fr !important;
   }
 }
+/* Only Reliable long-term support stays expanded */
+@media (max-width: 1024px) {
+
+  .article8 {
+    height: 283px !important;
+    min-height: 283px !important;
+  }
+
+  .article8 .leading-the-revolution-towards-a-global-digital-fi2 {
+    display: block !important;
+    position: absolute !important;
+    left: 32px !important;
+    top: 155px !important;
+    width: calc(100% - 64px) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+}

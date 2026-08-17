@@ -1,9 +1,36 @@
-<svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M9.95088 2.90448C5.14307 -2.99463 0.066792 1.19694 0 5.71537C0 12.4421 8.04839 17.9633 9.95088 17.9633C11.8534 17.9633 19.9018 12.4421 19.9018 5.71537C19.8349 1.19694 14.7587 -2.99463 9.95088 2.90448Z" stroke="url(#paint0_linear_202_888)" stroke-width="1.71" stroke-linecap="round" stroke-linejoin="round"/>
-<defs>
-<linearGradient id="paint0_linear_202_888" x1="9.95089" y1="0" x2="9.95089" y2="17.9633" gradientUnits="userSpaceOnUse">
-<stop stop-color="#A6A59A"/>
-<stop offset="1" stop-color="#706E59"/>
-</linearGradient>
-</defs>
+<svg
+  width="194"
+  height="194"
+  viewBox="0 0 194 194"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <!-- Rounded square background -->
+  <rect
+    x="1"
+    y="1"
+    width="192"
+    height="192"
+    rx="36"
+    fill="#E5E4E2"
+    stroke="#D8D7D5"
+    stroke-width="2"
+  />
+
+  <!-- Bigger heart -->
+  <path
+    d="M97 146
+       C92 146 88 144 84 141
+       C71 131 48 111 48 77
+       C48 53 64 39 82 39
+       C90 39 95 43 97 49
+       C99 43 104 39 112 39
+       C130 39 146 53 146 77
+       C146 111 123 131 110 141
+       C106 144 102 146 97 146Z"
+    stroke="#85867E"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

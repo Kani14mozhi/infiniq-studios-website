@@ -2552,6 +2552,7 @@
   width: 1440px;
   max-width: 1440px;
   position: relative;
+  right:-2px;
 }
 .container55 {
   background: linear-gradient(
@@ -2570,7 +2571,7 @@
   position: relative;
   transform-origin: 0 0;
   transform: rotate(-180deg) scale(1, 1);
-  right: -1350px;
+  right: -1200px;
   top:550px;
 }
 .container56 {
@@ -2591,7 +2592,7 @@
   max-width: 546px;
   position: relative;
   overflow: hidden;
-  right: -100px;
+  right: -10px;
 }
 .container57 {
   display: flex;
@@ -2604,6 +2605,7 @@
   height: 523px;
   max-width: 546px;
   position: relative;
+  right:-100px;
 }
 .container58 {
   display: flex;
@@ -2616,7 +2618,7 @@
   position: relative;
   transform-origin: 0 0;
   transform: rotate(-180deg) scale(1, 1);
-  left:700px;
+  left:600px;
   top: 522px;
 }
 .container59 {
@@ -2985,4 +2987,22 @@
 
 .about .section {
   top: 450px !important;
+}
+/* Only last card stays permanently expanded */
+@media (min-width: 1025px) {
+
+  .infiniq-hover-card:nth-child(6) {
+    height: 283px !important;
+  }
+
+  .infiniq-hover-card:nth-child(6) > .infiniq-description {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    transition: none !important;
+  }
+
+  .infiniq-hover-card:nth-child(6) > .container25 {
+    transform: none !important;
+  }
 }

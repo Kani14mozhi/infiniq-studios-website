@@ -8,6 +8,7 @@
 <script src="/js/fit-page-height.js"></script>
 <link href="/css/vars.css" rel="stylesheet"/>
 <link href="/css/services.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/responsive.css">
 
 <style>
    a,
@@ -39,7 +40,79 @@
 <title>Services | Infiniq Studios</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/css/fonts.css" rel="stylesheet"/><link href="/css/services-fluid.css" rel="stylesheet"/><link href="/css/nav-responsive.css" rel="stylesheet"/><link href="/css/enhancements.css" rel="stylesheet"/>
 </head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+  const category = document.getElementById("serviceCategory");
+  const specific = document.getElementById("specificService");
+
+  if (!category || !specific) {
+    console.log("Service dropdown elements not found");
+    return;
+  }
+
+  const serviceList = {
+    development: [
+      "Website Development",
+      "E-commerce Development",
+      "Web Application Development",
+      "Mobile App Development",
+      "Maintenance & Support"
+    ],
+
+    marketing: [
+      "Digital Marketing",
+      "Search Engine Optimization",
+      "Social Media Marketing",
+      "Performance Marketing",
+      "Analytics & Reporting",
+      "Email Marketing",
+      "WhatsApp Marketing",
+      "Digital Growth Strategy",
+      "Local Business Marketing"
+    ],
+
+    content: [
+      "Content Marketing",
+      "Content Services"
+    ]
+  };
+
+  category.addEventListener("change", function () {
+
+    const selectedCategory = this.value;
+
+    specific.innerHTML =
+      '<option value="" selected disabled>' +
+      'Select a Specific Service' +
+      '</option>';
+
+    const services = serviceList[selectedCategory];
+
+    if (!services) {
+      specific.disabled = true;
+      return;
+    }
+
+    services.forEach(function (service) {
+
+      const option = document.createElement("option");
+
+      option.value = service;
+      option.textContent = service;
+
+      specific.appendChild(option);
+
+    });
+
+    specific.disabled = false;
+
+  });
+
+});
+</script>
+<script defer="defer" src="/js/nav.js"></script>
+<script src="/js/enhancements.js"></script>
 <body>
 <div class="sevices">
 <div class="section-hero">
@@ -77,9 +150,7 @@
 <a aria-current="page" class="gs-a" href="/services/"><div class="text">
 <div class="digital-marketing">Digital Marketing</div>
 </div></a>
-<a aria-current="page" class="gs-a" href="/services/"><div class="text">
-<div class="content-services">Content Services</div>
-</div></a>
+
 <div class="text">
 <div class="coming-soon">Coming Soon</div>
 </div>
@@ -1173,7 +1244,71 @@
                   Meta platforms to maximize conversions and return on investment.
                 </div>
 </div>
+<div class="container17">
+ <div class="list4">
 
+  <div class="list-item">
+    <div class="text32">
+      <div class="div4">✓</div>
+    </div>
+    <div class="text5">
+      <div class="_200-validated-psychometric-competency-assessmen">
+        Immediate visibility
+      </div>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="text32">
+      <div class="div4">✓</div>
+    </div>
+    <div class="text5">
+      <div class="hrms-ats-integrations-keep-hiring-and-l-d-data-i">
+        Highly Targeted Ads
+      </div>
+    </div>
+  </div>
+
+  <div class="list-item">
+    <div class="text32">
+      <div class="div4">✓</div>
+    </div>
+    <div class="text5">
+      <div class="compliance-training-with-auto-reminders-completi">
+        Performance Analysis
+      </div>
+    </div>
+  </div>
+  <div class="list-item">
+    <div class="text32">
+      <div class="div4">✓</div>
+    </div>
+    <div class="text5">
+      <div class="compliance-training-with-auto-reminders-completi">
+        Data Collection
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+
+
+  <a class="gs-a" href="/contact/">
+    <div class="container37">
+      <div class="container63">
+        <div class="link2">
+          <div class="text6">
+            <div class="get-started5">Get Started</div>
+          </div>
+          <div class="text33">
+            <img class="icon9" src="/assets/services/icon8.svg/">
+          </div>
+        </div>
+      </div>
+    </div>
+  </a>
+
+</div>
 <div class="section5">
 <div class="container91">
 <div class="heading-2">
@@ -1445,16 +1580,28 @@
 <div class="name">Name</div>
 <div class="div6">*</div>
 </div>
-<div class="text-input">
-<div class="your-full-name">Your full name</div>
+<div class="text-input service-input" id="serviceNameBox">
+  <input
+    type="text"
+    id="serviceName"
+    placeholder="Your full name"
+  />
 </div>
+<div class="service-error">Please enter your name.</div>
 </div>
 <div class="container103">
 <div class="label2">
 <div class="email-address">Email address</div>
 </div>
-<div class="email-input">
-<div class="you-institution-edu">your@email.com</div>
+<div class="email-input service-input" id="serviceEmailBox">
+  <input
+    type="email"
+    id="serviceEmail"
+    placeholder="your@email.com"
+  />
+</div>
+<div class="service-error">
+  Please enter a valid email address.
 </div>
 
 </div>
@@ -1476,8 +1623,13 @@
 <div class="container-margin">
 <div class="container105"></div>
 </div>
-<div class="phone-input">
-<div class="_98765-43210">98765 43210</div>
+<div class="phone-input" id="servicePhoneBox">
+  <input
+    type="tel"
+    id="servicePhone"
+    placeholder="98765 43210"
+    maxlength="10"
+  />
 </div>
 </div>
 </div>
@@ -1485,40 +1637,81 @@
 <div class="label">
 <div class="service-category">Service Category</div>
 </div>
-<div class="text-input">
-<div class="frame-1597880591">
-<div class="university-school-organisation">
-                      Select a Service Category
-                    </div>
-<div class="right-line-streamline-mingcute">
-<img class="group" src="/assets/services/group0.svg"/>
+<div class="text-input service-input service-select-box">
+
+  <select id="serviceCategory">
+    <option value="" selected disabled>
+      Select a Service Category
+    </option>
+
+    <option value="development">
+      Development
+    </option>
+
+    <option value="marketing">
+      Marketing
+    </option>
+
+    <option value="content">
+      Content
+    </option>
+  </select>
+
+  <div class="right-line-streamline-mingcute">
+    <img
+      class="group"
+      src="/assets/services/group0.svg"
+    />
+  </div>
+
 </div>
-</div>
+
+<div class="service-error">
+  Please select a service category.
 </div>
 </div>
 <div class="container103">
 <div class="label">
 <div class="specific-service">Specific Service</div>
 </div>
-<div class="text-input">
-<div class="frame-1597880591">
-<div class="university-school-organisation">
-                      Select a Specific Service
-                    </div>
-<div class="right-line-streamline-mingcute">
-<img class="group2" src="/assets/services/group1.svg"/>
+<div class="text-input service-input service-select-box">
+
+  <select
+    id="specificService"
+    disabled
+  >
+    <option value="" selected disabled>
+      Select a Specific Service
+    </option>
+  </select>
+
+  <div class="right-line-streamline-mingcute">
+    <img
+      class="group2"
+      src="/assets/services/group1.svg"
+    />
+  </div>
+
 </div>
-</div>
+
+<div class="service-error">
+  Please select a specific service.
 </div>
 </div>
 <div class="container103">
 <div class="label2">
 <div class="message">Message</div>
 </div>
-<div class="text-area">
-<div class="tell-us-about-your-exams-timelines-or-questions">
-                    Tell us about your exams, timelines, or questions
-                  </div>
+<div class="text-area service-input" id="serviceMessageBox">
+  <textarea
+    id="serviceMessage"
+    placeholder="Tell us about your exams, timelines, or questions"
+  ></textarea>
+</div>
+
+<div class="service-error">
+  Please enter your message.
+</div>
 </div>
 </div>
 </div>

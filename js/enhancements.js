@@ -194,16 +194,24 @@
        NEXT
        ===================================================== */
 
-    function nextSlide() {
+    
 
-      if (currentIndex >= maxIndex) {
-        return;
-      }
+      function nextSlide() {
 
-      currentIndex++;
+  /* Last card → first card */
+  if (currentIndex >= maxIndex) {
 
-      updateCarousel(true);
-    }
+    currentIndex = 0;
+
+    updateCarousel(false);
+
+    return;
+  }
+
+  currentIndex++;
+
+  updateCarousel(true);
+}
 
 
     /* =====================================================
