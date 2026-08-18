@@ -416,279 +416,239 @@
   var serviceError =
     document.getElementById("serviceError");
 
-  var otherServiceError =
-    document.getElementById("otherServiceError");
-
-
   /* =====================================================
-     DROPDOWNS
-  ===================================================== */
-
-  var categoryDropdown =
-    document.getElementById("categoryDropdown");
-
-  var categoryTrigger =
-    document.getElementById("categoryTrigger");
-
-  var categoryValue =
-    document.getElementById("categoryValue");
+   DROPDOWN ELEMENTS
+===================================================== */
+var selectedOtherService = "";
 
 
-  var serviceDropdown =
-    document.getElementById("serviceDropdown");
-
-  var serviceTrigger =
-    document.getElementById("serviceTrigger");
-
-  var serviceValue =
-    document.getElementById("serviceValue");
+var selectedCategory = "";
+var selectedService = "";
 
 
-  var otherServiceGroup =
-    document.getElementById("otherServiceGroup");
+/* =====================================================
+   SERVICE DATA
+===================================================== */
 
-  var otherServiceDropdown =
-    document.getElementById("otherServiceDropdown");
+var serviceData = {
 
-  var otherServiceTrigger =
-    document.getElementById("otherServiceTrigger");
+  Development: [
+    "Website Development",
+    "E-commerce Development",
+    "Web Application Development",
+    "Mobile App Development",
+    "Maintenance & Support"
+  ],
 
-  var otherServiceValue =
-    document.getElementById("otherServiceValue");
+  Marketing: [
+    "Search Engine Optimization (SEO)",
+    "Social Media Marketing",
+    "Performance Marketing",
+    "Digital Marketing"
+  ],
+
+  Other: [
+    "Graphic Design",
+    "Video & Motion Design",
+    "Branding"
+  ]
+
+};
 
 
-  var submitButton =
-    document.getElementById("submitContactForm");
+/* =====================================================
+   CATEGORY DROPDOWN
+===================================================== */
 
+categoryTrigger.addEventListener(
+  "click",
+  function (event) {
 
-  var selectedCategory = "";
-  var selectedService = "";
-  var selectedOtherService = "";
+    event.stopPropagation();
 
+    categoryDropdown.classList.toggle("open");
 
-  /* =====================================================
-     ERROR FUNCTIONS
-  ===================================================== */
-
-  function showError(field, errorElement, message) {
-
-    if (field) {
-      field.classList.add("invalid");
-    }
-
-    if (errorElement) {
-      errorElement.textContent = message;
-      errorElement.classList.add("show");
-    }
+    serviceDropdown.classList.remove("open");
 
   }
+);
 
 
-  function clearError(field, errorElement) {
+/* CATEGORY OPTIONS */
 
-    if (field) {
-      field.classList.remove("invalid");
-    }
+categoryDropdown
+  .querySelectorAll(".dropdown-option")
+  .forEach(function (option) {
 
-    if (errorElement) {
-      errorElement.classList.remove("show");
-    }
+    option.addEventListener(
+      "click",
+      function (event) {
 
-  }
+        event.stopPropagation();
 
+        selectedCategory =
+          option.getAttribute("data-value");
 
-  /* =====================================================
-     CATEGORY DROPDOWN
-  ===================================================== */
+        categoryValue.textContent =
+          selectedCategory;
 
-  categoryTrigger.addEventListener(
-    "click",
-    function (event) {
+        categoryValue.classList.add(
+          "dropdown-value-selected"
+        );
 
-      event.stopPropagation();
-
-      categoryDropdown.classList.toggle("open");
-
-      serviceDropdown.classList.remove("open");
-
-      if (otherServiceDropdown) {
-        otherServiceDropdown.classList.remove("open");
-      }
-
-    }
-  );
+        categoryDropdown.classList.remove(
+          "open"
+        );
 
 
-  categoryDropdown
-    .querySelectorAll(".dropdown-option")
-    .forEach(function (option) {
+        /* RESET SPECIFIC SERVICE */
 
-      option.addEventListener(
-        "click",
-        function (event) {
+        selectedService = "";
 
-          event.stopPropagation();
+        serviceValue.textContent =
+          "Select a Specific Service";
 
-          selectedCategory =
-            option.getAttribute("data-value");
-
-          categoryValue.textContent =
-            selectedCategory;
-
-          categoryValue.classList.add(
-            "dropdown-value-selected"
-          );
-
-          categoryDropdown.classList.remove("open");
-
-          clearError(
-            categoryDropdown,
-            categoryError
-          );
-
-        }
-      );
-
-    });
+        serviceValue.classList.remove(
+          "dropdown-value-selected"
+        );
 
 
-  /* =====================================================
-     SPECIFIC SERVICE DROPDOWN
-  ===================================================== */
-
-  serviceTrigger.addEventListener(
-    "click",
-    function (event) {
-
-      event.stopPropagation();
-
-      serviceDropdown.classList.toggle("open");
-
-      categoryDropdown.classList.remove("open");
-
-      if (otherServiceDropdown) {
-        otherServiceDropdown.classList.remove("open");
-      }
-
-    }
-  );
+        clearError(
+          serviceDropdown,
+          serviceError
+        );
 
 
-  serviceDropdown
-    .querySelectorAll(".dropdown-option")
-    .forEach(function (option) {
+        /* LOAD SERVICES */
 
-      option.addEventListener(
-        "click",
-        function (event) {
+        serviceOptions.innerHTML = "";
 
-          event.stopPropagation();
-
-          selectedService =
-            option.getAttribute("data-value");
-
-          serviceValue.textContent =
-            selectedService;
-
-          serviceValue.classList.add(
-            "dropdown-value-selected"
-          );
-
-          serviceDropdown.classList.remove("open");
-
-          clearError(
-            serviceDropdown,
-            serviceError
-          );
+        var services =
+          serviceData[selectedCategory] || [];
 
 
-          /* =========================================
-             OTHER
-          ========================================= */
+        services.forEach(
+          function (service) {
 
-          if (selectedService === "Other") {
+            var option =
+              document.createElement("div");
 
-            otherServiceGroup.classList.add("show");
+            option.className =
+              "dropdown-option";
 
-          } else {
-
-            otherServiceGroup.classList.remove("show");
-
-            selectedOtherService = "";
-
-            otherServiceValue.textContent =
-              "Select an Other Service";
-
-            otherServiceValue.classList.remove(
-              "dropdown-value-selected"
+            option.setAttribute(
+              "data-value",
+              service
             );
 
-            clearError(
-              otherServiceDropdown,
-              otherServiceError
+            option.textContent =
+              service;
+
+
+            option.addEventListener(
+              "click",
+              function (event) {
+
+                event.stopPropagation();
+
+                selectedService =
+                  service;
+
+                serviceValue.textContent =
+                  selectedService;
+
+                serviceValue.classList.add(
+                  "dropdown-value-selected"
+                );
+
+                serviceDropdown.classList.remove(
+                  "open"
+                );
+
+                clearError(
+                  serviceDropdown,
+                  serviceError
+                );
+
+              }
+            );
+
+
+            serviceOptions.appendChild(
+              option
             );
 
           }
+        );
 
-        }
+
+        clearError(
+          categoryDropdown,
+          categoryError
+        );
+
+      }
+    );
+
+  });
+
+
+/* =====================================================
+   SPECIFIC SERVICE DROPDOWN
+===================================================== */
+
+serviceTrigger.addEventListener(
+  "click",
+  function (event) {
+
+    event.stopPropagation();
+
+
+    /* Category must be selected first */
+
+    if (selectedCategory === "") {
+
+      showError(
+        categoryDropdown,
+        categoryError,
+        "Please select a service category"
       );
 
-    });
-
-
-  /* =====================================================
-     OTHER SERVICE DROPDOWN
-  ===================================================== */
-
-  otherServiceTrigger.addEventListener(
-    "click",
-    function (event) {
-
-      event.stopPropagation();
-
-      otherServiceDropdown.classList.toggle("open");
-
-      serviceDropdown.classList.remove("open");
+      return;
 
     }
-  );
 
 
-  otherServiceDropdown
-    .querySelectorAll(".dropdown-option")
-    .forEach(function (option) {
+    serviceDropdown.classList.toggle(
+      "open"
+    );
 
-      option.addEventListener(
-        "click",
-        function (event) {
+    categoryDropdown.classList.remove(
+      "open"
+    );
 
-          event.stopPropagation();
-
-          selectedOtherService =
-            option.getAttribute("data-value");
-
-          otherServiceValue.textContent =
-            selectedOtherService;
-
-          otherServiceValue.classList.add(
-            "dropdown-value-selected"
-          );
-
-          otherServiceDropdown.classList.remove(
-            "open"
-          );
-
-          clearError(
-            otherServiceDropdown,
-            otherServiceError
-          );
-
-        }
-      );
-
-    });
+  }
+);
 
 
+/* =====================================================
+   CLOSE WHEN CLICKING OUTSIDE
+===================================================== */
+
+document.addEventListener(
+  "click",
+  function () {
+
+    categoryDropdown.classList.remove(
+      "open"
+    );
+
+    serviceDropdown.classList.remove(
+      "open"
+    );
+
+  }
+);
   /* =====================================================
      CLOSE DROPDOWNS OUTSIDE
   ===================================================== */
@@ -928,20 +888,7 @@
 
       /* OTHER SERVICE */
 
-      if (
-        selectedService === "Other" &&
-        selectedOtherService === ""
-      ) {
-
-        showError(
-          otherServiceDropdown,
-          otherServiceError,
-          "Please select an other service"
-        );
-
-        valid = false;
-
-      }
+  
 
 
       /* =================================================

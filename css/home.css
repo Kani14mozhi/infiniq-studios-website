@@ -5416,3 +5416,187 @@ box-sizing: border-box;
 footer .logo .black {
     fill: #fff !important;
 }
+/* =========================================================
+   FEATURED SERVICES — SOFT BLURRED GLOW EFFECT
+   ========================================================= */
+
+.section4 .frame-1597880585 > .container50,
+.section4 .frame-1597880586 > .container55,
+.section4 .frame-1597880587 > .container50,
+.section4 .frame-1597880588 > .container55 {
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+
+/* Hide old SVG ellipse */
+.section4 .frame-1597880585 .ellipse-1578,
+.section4 .frame-1597880586 .ellipse-15782,
+.section4 .frame-1597880587 .ellipse-15783,
+.section4 .frame-1597880588 .ellipse-15784 {
+  display: none !important;
+}
+
+/* Main blurred glow */
+.section4 .frame-1597880585 > .container50::before,
+.section4 .frame-1597880586 > .container55::before,
+.section4 .frame-1597880587 > .container50::before,
+.section4 .frame-1597880588 > .container55::before {
+  content: "";
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  left: 90%;
+  top: 58%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  filter: blur(58px);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Secondary soft glow */
+.section4 .frame-1597880585 > .container50::after,
+.section4 .frame-1597880586 > .container55::after,
+.section4 .frame-1597880587 > .container50::after,
+.section4 .frame-1597880588 > .container55::after {
+  content: "";
+
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  left: 62%;
+  top: 72%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  filter: blur(42px);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* =========================
+   WEBSITE DEVELOPMENT
+   ========================= */
+
+.section4 .frame-1597880585 > .container50::before {
+  background: radial-gradient(
+    circle,
+    rgba(0, 214, 92, 0.88) 0%,
+    rgba(0, 182, 58, 0.58) 32%,
+    rgba(0, 182, 58, 0.18) 58%,
+    transparent 76%
+  );
+}
+
+.section4 .frame-1597880585 > .container50::after {
+  background: radial-gradient(
+    circle,
+    rgba(40, 255, 137, 0.72) 0%,
+    rgba(0, 182, 58, 0.25) 48%,
+    transparent 75%
+  );
+}
+
+
+/* =========================
+   DIGITAL MARKETING
+   ========================= */
+
+.section4 .frame-1597880586 > .container55::before {
+  background: radial-gradient(
+    circle,
+    rgba(184, 182, 171, 0.72) 0%,
+    rgba(166, 165, 154, 0.42) 34%,
+    rgba(166, 165, 154, 0.16) 58%,
+    transparent 76%
+  );
+}
+
+.section4 .frame-1597880586 > .container55::after {
+  background: radial-gradient(
+    circle,
+    rgba(145, 143, 132, 0.38) 0%,
+    rgba(184, 182, 171, 0.18) 48%,
+    transparent 75%
+  );
+}
+
+
+/* =========================
+   SEO
+   ========================= */
+
+.section4 .frame-1597880587 > .container50::before {
+  background: radial-gradient(
+    circle,
+    rgba(0, 182, 58, 0.82) 0%,
+    rgba(0, 154, 78, 0.46) 35%,
+    rgba(0, 182, 58, 0.14) 58%,
+    transparent 76%
+  );
+}
+
+.section4 .frame-1597880587 > .container50::after {
+  background: radial-gradient(
+    circle,
+    rgba(45, 230, 130, 0.55) 0%,
+    rgba(0, 182, 58, 0.18) 50%,
+    transparent 75%
+  );
+}
+
+
+/* =========================
+   WEB APPLICATIONS
+   ========================= */
+
+.section4 .frame-1597880588 > .container55::before {
+  background: radial-gradient(
+    circle,
+    rgba(184, 182, 171, 0.68) 0%,
+    rgba(145, 169, 170, 0.38) 35%,
+    rgba(145, 169, 170, 0.14) 58%,
+    transparent 76%
+  );
+}
+
+.section4 .frame-1597880588 > .container55::after {
+  background: radial-gradient(
+    circle,
+    rgba(145, 169, 170, 0.34) 0%,
+    rgba(184, 182, 171, 0.16) 48%,
+    transparent 75%
+  );
+}
+
+
+/* Keep card content above blur */
+.section4 .frame-1597880585 > .container50 > *,
+.section4 .frame-1597880586 > .container55 > *,
+.section4 .frame-1597880587 > .container50 > *,
+.section4 .frame-1597880588 > .container55 > * {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Hover */
+.section4 .frame-1597880585:hover > .container50::before,
+.section4 .frame-1597880586:hover > .container55::before,
+.section4 .frame-1597880587:hover > .container50::before,
+.section4 .frame-1597880588:hover > .container55::before {
+  filter: blur(68px);
+  transition: filter 350ms ease;
+}

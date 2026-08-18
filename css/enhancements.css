@@ -1,3 +1,4 @@
+
 /* ================================================================
    Infiniq Studios - interaction + layout polish
    Safe enhancement layer: preserves the original visual design while
@@ -36,7 +37,7 @@ a:not(.gs-a):hover { opacity: .92; }
 }
 
 /* Stat cards / content cards */
-.container2:hover, .article:hover, .article2:hover, .article3:hover,
+ .article:hover, .article2:hover, .article3:hover,
 .article4:hover, .article5:hover, .article6:hover, .article7:hover,
 .article8:hover, .article9:hover, .article10:hover, .article11:hover,
 .article12:hover, .article13:hover {
@@ -577,11 +578,11 @@ a:not(.gs-a):hover { opacity: .92; }
 /* SERVICES
    NOTE: actual class in project is .sevices */
 .sevices {
-    height: 12708px !important;
+    height: 8708px !important;
     min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
 }
 
 .sevices .footer {

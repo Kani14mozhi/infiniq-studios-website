@@ -5169,9 +5169,9 @@
   justify-content: flex-start;
   width: 1440px;
   position: absolute;
-  left: 700px;
+  left: 600px;
   translate: -50%;
-  top: 8000px;
+  top: 4200px;
   overflow: hidden;
 }
 .container107 {
@@ -5748,61 +5748,7 @@
   font-weight: 500;
   position: relative;
 }
-.analytics-reporting2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
-.email-marketing2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
-.whats-app-marketing2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
-.digital-growth-strategy {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
-.local-business-marketing2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
+
 .container120 {
   display: flex;
   flex-direction: column;
@@ -5815,40 +5761,7 @@
   left: 0px;
   top: 266px;
 }
-.content2 {
-  color: #618385;
-  text-align: left;
-  font-family: "Gellix-Bold", "Plus Jakarta Sans", sans-serif;
-  font-weight: 700;
-  font-size: 11.109999656677246px;
-  line-height: 13.33px;
-  letter-spacing: 0.11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  position: relative;
-}
-.content-marketing2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
-.content-services2 {
-  color: var(--color-white-solid, #ffffff);
-  text-align: left;
-  font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
-  font-size: var(--font-size-16, 16px);
-  line-height: var(--line-height-24, 24px);
-  letter-spacing: var(--letter-spacing-016, -0.16px);
-  font-weight: 500;
-  position: relative;
-}
+
 .container121 {
   background: #315d5f;
   flex-shrink: 0;
