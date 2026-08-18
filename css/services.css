@@ -6385,3 +6385,198 @@
 .service-error-active select {
   color: #dc2626 !important;
 }
+/* =========================================================
+   SERVICES FORM — DROPDOWN ARROW CENTER FIX
+   ========================================================= */
+
+#serviceContactForm .service-select-box {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#serviceContactForm .service-select-box
+.right-line-streamline-mingcute {
+  position: absolute !important;
+
+  right: 14px !important;
+  top: 50% !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: translateY(-50%) !important;
+  transform-origin: center !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  overflow: visible !important;
+
+  pointer-events: none !important;
+}
+
+#serviceContactForm .service-select-box
+.right-line-streamline-mingcute img,
+#serviceContactForm .service-select-box .group,
+#serviceContactForm .service-select-box .group2 {
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+
+  object-fit: contain !important;
+}
+
+
+/* Stop global image-hover movement */
+#serviceContactForm .service-select-box:hover img,
+#serviceContactForm .service-select-box:focus-within img {
+  transform: none !important;
+}
+/* =========================================================
+   SERVICES PAGE — DROPDOWN ARROW FINAL FIX
+   Perfect vertical + horizontal center
+   ========================================================= */
+
+.service-select-box {
+  position: relative !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  width: 100% !important;
+  min-height: 46px !important;
+
+  box-sizing: border-box !important;
+}
+
+
+/* Select stays centered vertically */
+.service-select-box select {
+  height: 46px !important;
+
+  width: calc(100% - 32px) !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+}
+
+
+/* =========================================================
+   ARROW WRAPPER
+   ========================================================= */
+
+.service-select-box
+.right-line-streamline-mingcute {
+
+  position: absolute !important;
+
+  right: 14px !important;
+  top: 50% !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  /* IMPORTANT:
+     Remove old rotate(-90deg) */
+  transform: translateY(-50%) !important;
+
+  transform-origin: center !important;
+
+  overflow: visible !important;
+
+  pointer-events: none !important;
+}
+
+
+/* =========================================================
+   ARROW IMAGE
+   ========================================================= */
+
+.service-select-box
+.right-line-streamline-mingcute img.group,
+
+.service-select-box
+.right-line-streamline-mingcute img.group2 {
+
+  position: absolute !important;
+
+  left: 0 !important;
+  top: 0 !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: block !important;
+
+  /* Remove old rotate(90deg) translateY(5px) */
+  transform: none !important;
+
+  transform-origin: center !important;
+
+  object-fit: contain !important;
+}
+
+
+/* =========================================================
+   STOP HOVER MOVEMENT
+   ========================================================= */
+
+.service-select-box:hover
+.right-line-streamline-mingcute,
+
+.service-select-box:focus-within
+.right-line-streamline-mingcute {
+
+  right: 14px !important;
+  top: 50% !important;
+
+  transform: translateY(-50%) !important;
+}
+
+.service-select-box:hover
+.right-line-streamline-mingcute img,
+
+.service-select-box:focus-within
+.right-line-streamline-mingcute img {
+
+  transform: none !important;
+}
+
+
+/* =========================================================
+   DISABLED SPECIFIC SERVICE
+   ========================================================= */
+
+.service-select-box select:disabled
+~ .right-line-streamline-mingcute {
+
+  opacity: 1 !important;
+}

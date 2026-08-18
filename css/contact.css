@@ -2386,3 +2386,116 @@
 
   color: #00a83b !important;
 }
+/* =========================================================
+   CONTACT DROPDOWN ARROW — FINAL FIX
+   Prevent arrow movement on hover + keep perfectly centered
+   ========================================================= */
+
+#contactForm .custom-dropdown .dropdown-trigger {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Arrow container */
+#contactForm .custom-dropdown .dropdown-trigger
+.right-line-streamline-mingcute,
+
+#contactForm .custom-dropdown:hover .dropdown-trigger
+.right-line-streamline-mingcute,
+
+#contactForm .custom-dropdown .dropdown-trigger:hover
+.right-line-streamline-mingcute,
+
+#contactForm .container20:hover
+.right-line-streamline-mingcute {
+
+  position: absolute !important;
+
+  right: 16px !important;
+  top: 50% !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  transform: translateY(-50%) !important;
+
+  transition: none !important;
+
+  pointer-events: none !important;
+}
+
+
+/* Arrow image itself */
+#contactForm .custom-dropdown .right-line-streamline-mingcute img,
+#contactForm .custom-dropdown:hover .right-line-streamline-mingcute img,
+#contactForm .custom-dropdown .dropdown-trigger:hover .right-line-streamline-mingcute img,
+#contactForm .container20:hover .right-line-streamline-mingcute img {
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: block !important;
+
+  object-fit: contain !important;
+
+  transform: none !important;
+
+  transition: none !important;
+}
+
+
+/* =========================================================
+   OPEN STATE — ONLY ROTATE, DON'T MOVE
+   ========================================================= */
+
+#contactForm .custom-dropdown.open
+.right-line-streamline-mingcute,
+
+#contactForm .custom-dropdown.open:hover
+.right-line-streamline-mingcute,
+
+#contactForm .container20:hover
+.custom-dropdown.open
+.right-line-streamline-mingcute {
+
+  top: 50% !important;
+  right: 16px !important;
+
+  transform: translateY(-50%) rotate(180deg) !important;
+}
+
+
+/* Keep arrow image stable even when dropdown is open */
+#contactForm .custom-dropdown.open
+.right-line-streamline-mingcute img,
+#contactForm .custom-dropdown.open:hover
+.right-line-streamline-mingcute img {
+
+  transform: none !important;
+}
+
+
+/* =========================================================
+   STOP GLOBAL IMAGE HOVER EFFECT FOR DROPDOWN ARROWS
+   ========================================================= */
+
+#contactForm .container20:hover img.group,
+#contactForm .container20:hover img.group2 {
+
+  transform: none !important;
+
+  width: 16px !important;
+  height: 16px !important;
+}

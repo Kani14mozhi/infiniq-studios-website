@@ -3006,3 +3006,182 @@
     transform: none !important;
   }
 }
+
+/* =========================================================
+   WHY CHOOSE INFINIQ — HOVER EXPAND CARDS
+   ========================================================= */
+
+@media (min-width: 1025px) {
+
+  .why-choose-hover-wrapper {
+    position: absolute !important;
+    left: 834px !important;
+    top: 120px !important;
+
+    width: 486px !important;
+    height: 900px !important;
+
+    overflow: visible !important;
+  }
+
+  .why-choose-hover-card {
+    position: absolute !important;
+    left: 0 !important;
+
+    width: 486px !important;
+    height: 145px !important;
+
+    box-sizing: border-box !important;
+
+    background: #faf9f5 !important;
+    border: 1px solid #dbd9cc !important;
+    border-radius: 12px !important;
+
+    overflow: hidden !important;
+
+    box-shadow: 0 12px 80px rgba(0,0,0,.06) !important;
+
+    transition:
+      height .45s cubic-bezier(.22,1,.36,1),
+      box-shadow .3s ease !important;
+  }
+
+  .why-choose-hover-card:nth-child(1) {
+    top: 0 !important;
+  }
+
+  .why-choose-hover-card:nth-child(2) {
+    top: 130px !important;
+  }
+
+  .why-choose-hover-card:nth-child(3) {
+    top: 260px !important;
+  }
+
+  .why-choose-hover-card:nth-child(4) {
+    top: 390px !important;
+  }
+
+  .why-choose-hover-card:nth-child(5) {
+    top: 520px !important;
+  }
+
+  .why-choose-hover-card:nth-child(6) {
+    top: 650px !important;
+  }
+
+
+  /* Header */
+
+  .why-choose-hover-card .container25 {
+    position: absolute !important;
+
+    left: 32px !important;
+    top: 32px !important;
+
+    width: calc(100% - 64px) !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+
+    gap: 20px !important;
+
+    margin: 0 !important;
+  }
+
+
+  /* Description */
+
+  .why-choose-hover-description {
+    position: absolute !important;
+
+    left: 32px !important;
+    top: 150px !important;
+
+    width: 400px !important;
+
+    margin: 0 !important;
+
+    opacity: 0 !important;
+
+    transform: translateY(15px) !important;
+
+    transition:
+      opacity .25s ease,
+      transform .35s ease !important;
+  }
+
+
+  /* HOVER */
+
+  .why-choose-hover-card:hover {
+    height: 283px !important;
+
+    z-index: 100 !important;
+
+    box-shadow:
+      0 18px 90px rgba(0,0,0,.14) !important;
+  }
+
+  .why-choose-hover-card:hover
+  .why-choose-hover-description {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+
+  /* Don't move icons */
+
+  .why-choose-hover-card:hover img {
+    transform: none !important;
+  }
+
+}
+/* =========================================================
+   RELIABLE LONG-TERM SUPPORT
+   Always expanded — no hover required
+   ========================================================= */
+
+@media (min-width: 1025px) {
+
+  /* Reliable long-term support card */
+  .section4 .article8 {
+    height: 283px !important;
+    overflow: visible !important;
+    z-index: 10 !important;
+  }
+
+  /* Keep it expanded even when mouse leaves */
+  .section4 .article8:hover {
+    height: 283px !important;
+  }
+
+  /* Description always visible */
+  .section4 .article8
+  .leading-the-revolution-towards-a-global-digital-fi2,
+  .section4 .article8
+  .leading-the-revolution-towards-a-global-digital-fi3 {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+
+    display: block !important;
+
+    position: absolute !important;
+    left: 32px !important;
+    top: 150px !important;
+
+    width: 400px !important;
+
+    margin: 0 !important;
+  }
+
+  /* Remove any hover animation from this card */
+  .section4 .article8,
+  .section4 .article8:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+}

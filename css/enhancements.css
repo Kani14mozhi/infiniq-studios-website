@@ -616,3 +616,554 @@ body {
     margin: 0 !important;
     padding: 0 !important;
 }
+
+
+/* =========================================================
+   FV FORM VALIDATION
+   Error styles only; existing layout/alignment untouched.
+   ========================================================= */
+
+.fv-form-error {
+    display: none;
+    width: 100%;
+    margin-top: 5px;
+    color: #ef4444;
+    font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+}
+
+.fv-form-error.show {
+    display: block;
+}
+
+.fv-invalid .text-input,
+.fv-invalid .email-input,
+.fv-invalid .phone-input,
+.fv-invalid .text-area,
+.fv-invalid.custom-dropdown {
+    border-color: #ef4444 !important;
+}
+
+.fv-invalid input,
+.fv-invalid textarea,
+.fv-invalid select {
+    border-color: #ef4444 !important;
+    outline: none !important;
+}
+
+.fv-dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 5px);
+    background: #fff;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    padding: 5px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,.10);
+    z-index: 9999;
+}
+
+.fv-dropdown-open {
+    overflow: visible !important;
+    z-index: 10000 !important;
+}
+
+.fv-dropdown-open .fv-dropdown-menu {
+    display: block;
+}
+
+.fv-dropdown-option {
+    padding: 11px 14px;
+    color: #00373a;
+    font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fv-dropdown-option:hover {
+    background: #f2f7f5;
+}
+
+.fv-selected {
+    color: #00373a !important;
+}
+
+/* Home inputs: the existing outer boxes keep their exact size. */
+.section6 .text-input input,
+.section6 .email-input input,
+.section6 .phone-input input,
+.section6 .text-area textarea {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #52525b;
+    font-family: "Gellix-Medium", "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    box-sizing: border-box;
+}
+
+.section6 .text-area textarea {
+    resize: none;
+    padding: 0;
+}
+
+.section6 .text-input input::placeholder,
+.section6 .email-input input::placeholder,
+.section6 .phone-input input::placeholder,
+.section6 .text-area textarea::placeholder {
+    color: rgba(82, 82, 91, 0.4);
+    opacity: 1;
+}
+
+/* Services errors remain hidden until Send Message is clicked. */
+.service-error {
+    display: none;
+}
+
+.service-error.fv-service-error-show {
+    display: block;
+    color: #ef4444 !important;
+    font-size: 12px !important;
+    line-height: 16px !important;
+    margin-top: 5px !important;
+}
+
+.container103.fv-invalid .service-input,
+.container103.fv-invalid .text-input,
+.container103.fv-invalid .email-input,
+.container103.fv-invalid .phone-input,
+.container103.fv-invalid .text-area {
+    border-color: #ef4444 !important;
+}
+
+/* Contact existing errors are hidden until validation. */
+#contactForm .form-error:not(.show) {
+    display: none !important;
+}
+
+#contactForm .form-error.show {
+    display: block !important;
+    color: #ef4444 !important;
+}
+
+#contactForm .fv-invalid {
+    border-color: #ef4444 !important;
+}
+
+
+/* =========================================================
+   FV FORM RESPONSIVE / ADAPTIVE SUPPORT
+   Only affects form controls. Existing page alignment,
+   animations and section positioning are untouched.
+   ========================================================= */
+
+.fv-generated-input,
+.fv-generated-textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.fv-generated-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+}
+
+.fv-generated-textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    resize: vertical;
+}
+
+.fv-custom-dropdown {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.fv-dropdown-menu {
+    max-width: 100%;
+    box-sizing: border-box;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.fv-form-error {
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.fv-invalid .text-input,
+.fv-invalid .email-input,
+.fv-invalid .phone-input,
+.fv-invalid .text-area,
+.fv-invalid.fv-custom-dropdown,
+.fv-invalid.custom-dropdown {
+    border-color: #ef4444 !important;
+}
+
+#contactForm .form-group.fv-invalid .text-input,
+#contactForm .form-group.fv-invalid .email-input,
+#contactForm .form-group.fv-invalid .container18,
+#contactForm .form-group.fv-invalid .text-area,
+#contactForm .form-group.fv-invalid .custom-dropdown {
+    border-color: #ef4444 !important;
+}
+
+#contactForm .form-group.fv-invalid .text-input input,
+#contactForm .form-group.fv-invalid .email-input input,
+#contactForm .form-group.fv-invalid .phone-input input,
+#contactForm .form-group.fv-invalid textarea {
+    outline: none !important;
+}
+
+@media (max-width: 1024px) {
+    .fv-dropdown-menu {
+        max-height: 240px;
+    }
+
+    .fv-generated-input,
+    .fv-generated-textarea {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .fv-dropdown-menu {
+        width: 100%;
+        max-height: 220px;
+    }
+
+    .fv-form-error {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .fv-generated-input,
+    .fv-generated-textarea {
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .fv-dropdown-option,
+    #contactForm .dropdown-option {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .fv-dropdown-menu {
+        max-height: 200px;
+    }
+}
+
+
+/* =========================================================
+   FINAL FORM ERROR + DROPDOWN + WHOLE-SITE ADAPTIVE LAYER
+   Desktop styles remain unchanged.
+   ========================================================= */
+
+/* Error text always sits BELOW the complete field row. */
+#contactForm .form-group > .fv-form-error,
+#contactForm .form-group > .form-error,
+.section6 .container75 > .fv-form-error,
+.section6 .container103 > .fv-form-error,
+.fv-form-error,
+.service-error {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+}
+
+#contactForm .form-group > .fv-form-error,
+#contactForm .form-group > .form-error {
+    margin-top: 3px !important;
+}
+
+/* Contact phone field: keep the phone row intact; error is outside it. */
+#contactForm .form-group:has(#phoneInput) .container18 {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+#contactForm .form-group:has(#phoneInput) .phone-input {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+}
+
+#contactForm .form-group:has(#phoneInput) .phone-input input {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Stable Contact dropdown: the button itself never moves/resizes. */
+#contactForm .custom-dropdown {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+
+#contactForm .custom-dropdown .dropdown-trigger {
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 38px 0 12px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+}
+
+#contactForm .custom-dropdown .right-line-streamline-mingcute,
+#contactForm .custom-dropdown:hover .right-line-streamline-mingcute,
+#contactForm .custom-dropdown .dropdown-trigger:hover .right-line-streamline-mingcute {
+    right: 12px !important;
+    top: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    transform: translateY(-50%) !important;
+    transition: transform .15s ease !important;
+}
+
+#contactForm .custom-dropdown.open .right-line-streamline-mingcute,
+#contactForm .custom-dropdown.open:hover .right-line-streamline-mingcute {
+    transform: translateY(-50%) rotate(180deg) !important;
+}
+
+#contactForm .custom-dropdown .dropdown-options {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   WHOLE PROJECT: ADAPTIVE WITHOUT CHANGING DESKTOP LAYOUT
+   ========================================================= */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden !important;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+    max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+    /* Page roots: desktop fixed canvas becomes fluid. */
+    .home-page,
+    .about,
+    .sevices,
+    .contact,
+    .blogs,
+    .case-studies,
+    .privacy-policy,
+    .terms-conditions,
+    .cookie-policy {
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Major page sections fill the available viewport width. */
+    .section-hero,
+    .section,
+    .section2,
+    .section3,
+    .section4,
+    .section5,
+    .section6,
+    .footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent fixed generated Figma boxes from forcing a wider page. */
+    [class*="container"],
+    [class*="frame"],
+    [class*="article"],
+    [class*="text-input"],
+    [class*="email-input"],
+    [class*="phone-input"],
+    [class*="text-area"] {
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Text/media remain inside their responsive parent. */
+    h1, h2, h3, h4, h5, h6,
+    p, a, span, div {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    input,
+    textarea,
+    select,
+    button {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep form rows fluid instead of clipping at their desktop width. */
+    .container75,
+    .container103,
+    .container17,
+    .container20,
+    #contactForm .form-group {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #contactForm .form-group > .fv-form-error,
+    #contactForm .form-group > .form-error,
+    .container75 > .fv-form-error,
+    .container103 > .fv-form-error {
+        flex-basis: 100% !important;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Mobile: preserve each section's internal alignment while
+       allowing its content to reflow inside the viewport. */
+    .home-page,
+    .about,
+    .sevices,
+    .contact,
+    .blogs,
+    .case-studies,
+    .privacy-policy,
+    .terms-conditions,
+    .cookie-policy {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .section-hero,
+    .section,
+    .section2,
+    .section3,
+    .section4,
+    .section5,
+    .section6,
+    .footer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Never let fixed-width form controls clip. */
+    .container17,
+    .container20,
+    .container75,
+    .container103,
+    #contactForm .form-group {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #contactForm .custom-dropdown,
+    #contactForm .text-input,
+    #contactForm .email-input,
+    #contactForm .container18,
+    #contactForm .text-area,
+    .container75 .text-input,
+    .container75 .email-input,
+    .container75 .container76,
+    .container75 .phone-input,
+    .container75 .text-area,
+    .container103 .text-input,
+    .container103 .email-input,
+    .container103 .container104,
+    .container103 .phone-input,
+    .container103 .text-area {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #contactForm .custom-dropdown .dropdown-trigger {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #contactForm .dropdown-options {
+        max-height: min(240px, 45vh) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fv-dropdown-menu {
+        max-height: min(240px, 45vh) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fv-form-error,
+    .service-error,
+    #contactForm .form-error {
+        font-size: 12px !important;
+        line-height: 16px !important;
+        white-space: normal !important;
+        word-break: normal !important;
+    }
+}
+
+@media (max-width: 390px) {
+    /* Small phones: only tighten form internals, not page alignment. */
+    #contactForm .custom-dropdown .dropdown-trigger {
+        padding-left: 12px !important;
+        padding-right: 34px !important;
+    }
+
+    #contactForm .custom-dropdown .right-line-streamline-mingcute {
+        right: 10px !important;
+    }
+}

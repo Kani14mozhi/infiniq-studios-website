@@ -5600,3 +5600,53 @@ footer .logo .black {
   filter: blur(68px);
   transition: filter 350ms ease;
 }
+/* =========================================================
+   HOME FORM — DROPDOWN ARROW CENTER FIX
+   ========================================================= */
+
+.frame-1597880591 {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.frame-1597880591 .right-line-streamline-mingcute {
+  position: absolute !important;
+
+  right: 0 !important;
+  top: 50% !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: translateY(-50%) !important;
+  transform-origin: center !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  overflow: visible !important;
+}
+
+.frame-1597880591 .right-line-streamline-mingcute img,
+.frame-1597880591 .group,
+.frame-1597880591 .group2 {
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  width: 16px !important;
+  height: 16px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+
+  object-fit: contain !important;
+}
