@@ -34,6 +34,6 @@
 
   // collapse the mobile menu automatically if the viewport grows past the breakpoint
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 1024) closeAll(null);
+    if (window.innerWidth > 1200) closeAll(null);
   });
 })();

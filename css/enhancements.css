@@ -1167,3 +1167,344 @@ iframe {
         right: 10px !important;
     }
 }
+/* =========================================================
+   GLOBAL DESKTOP PAGE ALIGNMENT
+   ---------------------------------------------------------
+   Keeps every page centered like the Home page.
+   Design width = 1440px
+   Screens wider than 1440px get equal left/right spacing.
+   ========================================================= */
+
+@media (min-width: 1025px) {
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden !important;
+  }
+
+  /* -------------------------------------------------------
+     MAIN PAGE WRAPPERS
+     ------------------------------------------------------- */
+
+  .home-page,
+  .sevices,
+  .services,
+  .case-studies,
+  .about,
+  .blogs,
+  .blog,
+  .contact,
+  .privacy-policy,
+  .terms-conditions,
+  .cookie-policy {
+    width: 100% !important;
+    max-width: 1440px !important;
+    min-width: 0 !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    position: relative;
+  }
+
+
+  /* -------------------------------------------------------
+     MAIN 1440px SECTIONS
+     ------------------------------------------------------- */
+
+  .home-page > .section,
+  .home-page > .section2,
+  .home-page > .section3,
+  .home-page > .section4,
+  .home-page > .section5,
+  .home-page > .section6,
+
+  .sevices > .section,
+  .sevices > .section2,
+  .sevices > .section3,
+  .sevices > .section4,
+  .sevices > .section5,
+  .sevices > .section6,
+
+  .case-studies > .section,
+  .case-studies > .section2,
+  .case-studies > .section3,
+  .case-studies > .section4,
+  .case-studies > .section5,
+
+  .about > .section,
+  .about > .section2,
+  .about > .section3,
+  .about > .section4,
+
+  .blogs > .section,
+  .blogs > .section2,
+  .blogs > .section3,
+
+  .contact > .section,
+  .contact > .section2,
+  .contact > .section3 {
+
+    width: 100% !important;
+    max-width: 1440px !important;
+    min-width: 0 !important;
+  }
+
+
+  /* -------------------------------------------------------
+     HERO ALIGNMENT
+     ------------------------------------------------------- */
+
+  .sevices > .section-hero,
+  .case-studies > .section-hero,
+  .about > .section-hero,
+  .blogs > .section-hero,
+  .contact > .section-hero {
+
+    width: 1440px !important;
+    max-width: 100% !important;
+
+    left: 50% !important;
+    right: auto !important;
+
+    transform: translateX(-50%) !important;
+    translate: none !important;
+  }
+
+
+  /* -------------------------------------------------------
+     FOOTER
+     -------------------------------------------------------
+     THIS IS THE IMPORTANT PART.
+
+     Contact / Services / Case Studies / About / Blog
+     will now align exactly like the centered Home footer.
+     ------------------------------------------------------- */
+
+  .home-page > .footer,
+  .sevices > .footer,
+  .services > .footer,
+  .case-studies > .footer,
+  .about > .footer,
+  .blogs > .footer,
+  .blog > .footer,
+  .contact > .footer,
+  .privacy-policy > .footer,
+  .terms-conditions > .footer,
+  .cookie-policy > .footer {
+
+    width: 1440px !important;
+    max-width: 100% !important;
+
+    left: 50% !important;
+    right: auto !important;
+
+    transform: translateX(-50%) !important;
+    translate: none !important;
+
+    box-sizing: border-box !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+
+  /* -------------------------------------------------------
+     FOOTER INNER CONTENT
+     ------------------------------------------------------- */
+
+  .footer .container79,
+  .footer .container80,
+  .footer .container81 {
+
+    width: 100% !important;
+    max-width: 1280px !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  .footer .container80 {
+    width: 100% !important;
+  }
+
+
+  .footer .container81 {
+    width: 100% !important;
+  }
+
+
+  /* -------------------------------------------------------
+     FOOTER COLUMNS
+     ------------------------------------------------------- */
+
+  .footer .container86 {
+    width: 100% !important;
+    max-width: 780px !important;
+
+    box-sizing: border-box !important;
+  }
+
+
+  /* -------------------------------------------------------
+     REMOVE OLD DESKTOP LEFT OFFSETS
+     ------------------------------------------------------- */
+
+  .footer {
+    margin-left: 0 !important;
+  }
+
+
+  /* -------------------------------------------------------
+     COMMON 1440px CONTENT WRAPPERS
+     ------------------------------------------------------- */
+
+  .container-align,
+  .container-align2,
+  .container-margin,
+  .container-margin2 {
+
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+
+  /* -------------------------------------------------------
+     NAVBAR
+     ------------------------------------------------------- */
+
+  .navigation.gs-nav {
+
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    translate: none !important;
+
+    width: 100% !important;
+    max-width: 1440px !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+
+/* =========================================================
+   VERY LARGE DESKTOP
+   1440px+
+   ========================================================= */
+
+@media (min-width: 1441px) {
+
+  .home-page,
+  .sevices,
+  .services,
+  .case-studies,
+  .about,
+  .blogs,
+  .blog,
+  .contact,
+  .privacy-policy,
+  .terms-conditions,
+  .cookie-policy {
+
+    width: 1440px !important;
+    max-width: 1440px !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+
+  .footer {
+
+    width: 1440px !important;
+    max-width: 1440px !important;
+
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    translate: none !important;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+   Don't apply the 1440px desktop lock.
+   ========================================================= */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+  .home-page,
+  .sevices,
+  .services,
+  .case-studies,
+  .about,
+  .blogs,
+  .blog,
+  .contact,
+  .privacy-policy,
+  .terms-conditions,
+  .cookie-policy {
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .footer {
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    left: 0 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .home-page,
+  .sevices,
+  .services,
+  .case-studies,
+  .about,
+  .blogs,
+  .blog,
+  .contact,
+  .privacy-policy,
+  .terms-conditions,
+  .cookie-policy {
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .footer {
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    left: 0 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}

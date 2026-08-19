@@ -1,0 +1,296 @@
+/*
+ * Shared adaptive layout layer
+ * Loaded last on every page so the original desktop art direction remains
+ * unchanged while exported fixed-width sections can reflow below 1200px.
+ */
+
+:root {
+  --page-gutter: clamp(1rem, 4vw, 3.5rem);
+  --content-width: 76rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  display: block;
+  max-inline-size: 100%;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+/* The source files were exported on a 1440px artboard.  Keep that canvas
+   centred on wide desktop displays instead of leaving all of the
+   absolutely-positioned artwork anchored to the left edge of the viewport. */
+@media (min-width: 1201px) {
+  .home-page,
+  .about,
+  .sevices,
+  .services,
+  .contact,
+  .blogs,
+  .blog,
+  .case-studies,
+  .privacy,
+  .terms,
+  .cookies,
+  .error-404 {
+    inline-size: min(100%, 90rem) !important;
+    margin-inline: auto !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  html,
+  body {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+
+  /* Each exported page starts with one of these wrappers. */
+  .home-page,
+  .about,
+  .sevices,
+  .services,
+  .contact,
+  .blogs,
+  .blog,
+  .case-studies,
+  .privacy,
+  .terms,
+  .cookies,
+  .error-404 {
+    inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
+    block-size: auto !important;
+    min-block-size: 100vh;
+    overflow-x: clip !important;
+  }
+
+  /* The original files position top-level sections on a 1440px canvas.
+     Returning those blocks to normal flow is what makes page height and
+     reading order adapt rather than merely hiding horizontal overflow. */
+  [class^="section"],
+  [class*=" section"],
+  .footer {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    block-size: auto !important;
+    max-block-size: none !important;
+  }
+
+  [class^="section"],
+  [class*=" section"] {
+    padding-inline: var(--page-gutter) !important;
+  }
+
+  /* Fixed-width wrappers may retain their intended spacing, but never force
+     a viewport wider than the device. */
+  [class*="container"],
+  [class*="frame"],
+  [class*="article"],
+  [class*="grid"] {
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
+  }
+
+  /* Fixed canvas wrappers need a real available width after their parent is
+     returned to normal flow.  This also keeps their contents centred rather
+     than pinned to the old artboard's left edge. */
+  [class*="container-align"],
+  [class*="container-margin"],
+  [class*="container-transform"] {
+    position: relative !important;
+    inset: auto !important;
+    inline-size: 100% !important;
+    max-inline-size: var(--content-width) !important;
+    margin-inline: auto !important;
+  }
+
+  /* The home hero has two formerly absolute artboard groups.  Make them
+     normal flex items so its heading and metrics contribute to its height
+     at every tablet and phone width. */
+  .home-page .section-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: clamp(2rem, 5vw, 4rem) !important;
+    padding-block: clamp(6rem, 12vw, 9rem) clamp(2.5rem, 7vw, 4.5rem) !important;
+  }
+
+  .home-page .section-hero .container-align2 {
+    order: -1;
+  }
+
+  .home-page .section-hero .container-align .container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(.75rem, 2vw, 1.25rem) !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    padding: 0 !important;
+  }
+
+  .home-page .section-hero .container2 {
+    inline-size: auto !important;
+    min-block-size: 8rem;
+    block-size: auto !important;
+  }
+
+  .home-page .section-hero .container4 {
+    inline-size: 100% !important;
+    block-size: auto !important;
+    flex-wrap: wrap !important;
+  }
+
+  .footer {
+    padding-inline: var(--page-gutter) !important;
+  }
+
+  .footer > [class*="container"],
+  .footer > [class*="frame"] {
+    margin-inline: auto !important;
+  }
+
+  .footer [class*="container"],
+  .footer [class*="frame"] {
+    max-inline-size: 100% !important;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  [class*="paragraph"],
+  [class*="heading"] {
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  textarea,
+  select {
+    max-inline-size: 100% !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1200px) {
+  /* Two columns are retained where there is room, with flexible tracks. */
+  .frame-1597880584,
+  .container22,
+  .container30 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(1rem, 2.5vw, 1.5rem) !important;
+  }
+
+  .gs-nav {
+    padding-inline: var(--page-gutter) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 1rem;
+  }
+
+  [class^="section"],
+  [class*=" section"],
+  .footer {
+    padding-inline: var(--page-gutter) !important;
+  }
+
+  /* Card and content grids become a comfortable single column. */
+  .frame-1597880584,
+  .container22,
+  .container30,
+  [class*="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [class^="article"],
+  [class*=" article"] {
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    min-inline-size: 0 !important;
+    block-size: auto !important;
+  }
+
+  /* Stacked form controls and touch-friendly actions. */
+  .text-input,
+  .email-input,
+  .phone-input,
+  .text-area,
+  .form-group,
+  input,
+  textarea,
+  select {
+    inline-size: 100% !important;
+    min-inline-size: 0 !important;
+  }
+
+  .gs-nav {
+    padding-inline: .75rem !important;
+  }
+
+  .gs-mobile-panel {
+    margin-inline: .75rem;
+  }
+
+  .gs-mobile-panel .button,
+  .gs-mobile-panel [class*="button"] {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .home-page .section-hero {
+    padding-block-start: 5.5rem !important;
+  }
+
+  .home-page .section-hero .container-align .container {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .home-page .section-hero .building-digital-experiences-that-drive-business-growth {
+    inline-size: 100% !important;
+    font-size: clamp(2.15rem, 10vw, 3.25rem) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.06em !important;
+  }
+
+  .home-page .section-hero .we-help-businesses-achieve-measurable-growth-throu {
+    inline-size: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -3,7 +3,7 @@
    forces flex rows to wrap, so the layout reflows instead of overflowing
    horizontally on tablet/mobile, since no full tablet/mobile page design
    was supplied beyond the nav. */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .terms-conditions {
     width: 100% !important;
     max-width: 100vw !important;

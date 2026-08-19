@@ -3658,7 +3658,7 @@ box-sizing: border-box;
 .section6 {
   background: var(--color-white-solid, #ffffff);
   width: 1440px;
-  height: 950px;
+  height: 2000px;
   position: absolute;
   left: 0px;
   top: 6004px;
@@ -3749,6 +3749,7 @@ box-sizing: border-box;
   width: 486px;
   position: relative;
   box-shadow: 0px 4px 50px 0px rgba(0, 0, 0, 0.05);
+
 }
 .send-us-a-message {
   color: #71717a;

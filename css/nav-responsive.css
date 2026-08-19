@@ -2,7 +2,7 @@
    Responsive navigation
    Desktop nav markup/styling is untouched (comes from each page's own
    style.css, preserving the original coded design 1:1).
-   Below ~1024px we collapse the inline link row into a hamburger +
+   Below ~1200px we collapse the inline link row into a hamburger +
    dropdown panel, styled to match the provided Tablet/Mobile reference
    frames (frame "IPadPro1297" / "Desktop12"):
      - pill background rgba(249,247,232,.9), border rgba(0,0,0,.1)
@@ -15,7 +15,7 @@
 
 /* Mobile dropdown panel is absolutely positioned and hidden by default at
    every viewport width, so it never participates in the desktop nav's flex
-   layout (it only becomes a flex column when opened, below 1024px). */
+   layout (it only becomes a flex column when opened, below 1200px). */
 .gs-nav { position: relative; }
 .gs-mobile-panel {
   display: none;
@@ -54,7 +54,7 @@
 .gs-nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .gs-nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   /* Hide the inline desktop link list, show the hamburger */
   .gs-nav-links-desktop {
     display: none !important;
@@ -115,7 +115,7 @@
 
 /* Prevent any absolutely-positioned / fixed-width legacy sections from
    forcing horizontal scroll on small screens */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   html, body { max-width: 100%; overflow-x: hidden; }
   img, svg { max-width: 100%; height: auto; }
 }
@@ -144,7 +144,7 @@
   backdrop-filter: blur(12px);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .gs-mobile-panel {
     display: flex !important;
     opacity: 0;
